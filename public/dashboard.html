@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Családi költségvetés</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #eef1f6;
+        --surface: #fff;
+        --ink: #17233a;
+        --mute: #5d6b82;
+        --line: #d9dfea;
+        --accent: #f2a900;
+        --accent-ink: #17233a;
+        --inc: #237a57;
+        --exp: #c4472f;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0f1626;
+          --surface: #18223a;
+          --ink: #e9eefb;
+          --mute: #97a4bf;
+          --line: #2a3654;
+          --inc: #4cc394;
+          --exp: #ff8267;
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #0f1626;
+        --surface: #18223a;
+        --ink: #e9eefb;
+        --mute: #97a4bf;
+        --line: #2a3654;
+        --inc: #4cc394;
+        --exp: #ff8267;
+        color-scheme: dark;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: inherit;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          400 16px/1.5 "Bricolage Grotesque",
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 20px 16px 48px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+      h1 {
+        font-size: 1.4rem;
+        font-weight: 800;
+        margin: 0;
+        letter-spacing: -0.01em;
+      }
+      h2 {
+        font-size: 1.05rem;
+        font-weight: 600;
+        margin: 0 0 12px;
+      }
+      .month {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      .icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        cursor: pointer;
+      }
+      .month b {
+        min-width: 140px;
+        text-align: center;
+        font-weight: 600;
+      }
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .hero {
+        background: var(--ink);
+        color: #fff;
+        border-radius: 20px;
+        padding: 24px;
+        margin-bottom: 16px;
+      }
+      :root[data-theme="dark"] .hero {
+        background: #22305a;
+      }
+      .hero small {
+        opacity: 0.75;
+        display: block;
+      }
+      .big {
+        font-size: clamp(2.4rem, 9vw, 4.2rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+        margin: 4px 0 16px;
+      }
+      .big.neg {
+        color: #ff9b85;
+      }
+      .track {
+        height: 14px;
+        border-radius: 7px;
+        background: rgba(255, 255, 255, 0.18);
+        overflow: hidden;
+      }
+      .track i {
+        display: block;
+        height: 100%;
+        background: var(--accent);
+        border-radius: 7px;
+        transition: width 0.4s;
+      }
+      .hero .meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 8px;
+        font-size: 0.9rem;
+        opacity: 0.85;
+        flex-wrap: wrap;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px;
+      }
+      .stat span {
+        color: var(--mute);
+        font-size: 0.9rem;
+      }
+      .stat strong {
+        display: block;
+        font-size: 1.5rem;
+        font-weight: 800;
+      }
+      .inc {
+        color: var(--inc);
+      }
+      .exp {
+        color: var(--exp);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      @media (min-width: 860px) {
+        .grid {
+          grid-template-columns: 340px 1fr;
+          align-items: start;
+        }
+      }
+      form {
+        display: grid;
+        gap: 10px;
+      }
+      label {
+        display: grid;
+        gap: 4px;
+        font-size: 0.88rem;
+        color: var(--mute);
+      }
+      input,
+      select {
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--bg);
+        width: 100%;
+      }
+      .seg {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .seg label {
+        margin: 0;
+        position: relative;
+      }
+      .seg input {
+        position: absolute;
+        opacity: 0;
+        inset: 0;
+      }
+      .seg span {
+        display: block;
+        text-align: center;
+        padding: 9px;
+        cursor: pointer;
+        color: var(--ink);
+      }
+      .seg input:checked + span {
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-weight: 600;
+      }
+      .seg input:focus-visible + span {
+        outline: 3px solid var(--accent);
+        outline-offset: -3px;
+      }
+      .primary {
+        background: var(--accent);
+        color: var(--accent-ink);
+        border: 0;
+        border-radius: 10px;
+        padding: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .cat {
+        margin-bottom: 14px;
+      }
+      .cat .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.95rem;
+      }
+      .cat .bar {
+        height: 8px;
+        border-radius: 4px;
+        background: var(--line);
+        margin-top: 6px;
+        overflow: hidden;
+      }
+      .cat .bar i {
+        display: block;
+        height: 100%;
+        background: var(--inc);
+        border-radius: 4px;
+      }
+      .cat.over .bar i {
+        background: var(--exp);
+      }
+      .cat input {
+        width: 110px;
+        padding: 4px 8px;
+        font-size: 0.85rem;
+        text-align: right;
+      }
+      .tools {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 0;
+        border-top: 1px solid var(--line);
+      }
+      li:first-child {
+        border-top: 0;
+      }
+      li .t {
+        flex: 1;
+        min-width: 0;
+      }
+      li .t b {
+        display: block;
+        font-weight: 600;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      li .t small {
+        color: var(--mute);
+      }
+      li .amt {
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .del {
+        border: 0;
+        background: none;
+        color: var(--mute);
+        cursor: pointer;
+        font-size: 1.2rem;
+        padding: 4px 8px;
+        border-radius: 8px;
+      }
+      .del:hover {
+        color: var(--exp);
+      }
+      .empty {
+        color: var(--mute);
+        padding: 16px 0;
+      }
+      .theme {
+        background: none;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 6px 12px;
+        cursor: pointer;
+      }
+
+      .family-label {
+        display: block;
+        color: var(--mute);
+        margin-top: 3px;
+      }
+
+      .theme-link {
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+      }
+
+      .dashboard-notice {
+        padding: 12px 16px;
+        margin-bottom: 16px;
+        border-radius: 10px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+      }
+
+      .dashboard-notice.error {
+        color: var(--exp);
+        border-color: var(--exp);
+      }
+
+      .dashboard-notice.success {
+        color: var(--inc);
+        border-color: var(--inc);
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .primary:disabled,
+      .del:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      .cat .row {
+        align-items: center;
+      }
+
+      .cat .row span:last-child {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      @media (max-width: 650px) {
+        .month {
+          flex-wrap: wrap;
+        }
+
+        .month b {
+          min-width: 100px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div>
+          <h1>Családi költségvetés</h1>
+          <small id="currentFamilyLabel" class="family-label"></small>
+        </div>
+
+        <div class="month">
+          <button class="icon" id="prev">‹</button>
+
+          <b id="mlabel"></b>
+
+          <button class="icon" id="next">›</button>
+
+          <a class="theme theme-link" href="/families.html"> Családok </a>
+
+          <button class="theme" id="theme" type="button">Sötét mód</button>
+
+          <button class="theme" id="logoutDashboard" type="button">
+            Kijelentkezés
+          </button>
+        </div>
+      </header>
+
+      <div
+        id="dashboardNotice"
+        class="dashboard-notice"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></div>
+
+      <section class="hero" aria-live="polite">
+        <small>Még elkölthető ebben a hónapban</small>
+        <div class="big" id="left">0 Ft</div>
+        <div class="track"><i id="prog" style="width: 0"></i></div>
+        <div class="meta">
+          <span id="spentTxt"></span><span id="pctTxt"></span>
+        </div>
+      </section>
+
+      <div class="stats">
+        <div class="card stat">
+          <span>Bevétel</span><strong class="inc" id="inc">0 Ft</strong>
+        </div>
+        <div class="card stat">
+          <span>Kiadás</span><strong class="exp" id="exp">0 Ft</strong>
+        </div>
+        <div class="card stat">
+          <span>Megtakarítás</span><strong id="sav">0 Ft</strong>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div style="display: grid; gap: 16px">
+          <section class="card">
+            <h2>Új tétel</h2>
+            <form id="form">
+              <div class="seg" role="radiogroup" aria-label="Típus">
+                <label
+                  ><input type="radio" name="type" value="exp" checked /><span
+                    >Kiadás</span
+                  ></label
+                >
+                <label
+                  ><input type="radio" name="type" value="inc" /><span
+                    >Bevétel</span
+                  ></label
+                >
+              </div>
+              <label
+                >Összeg (Ft)<input
+                  name="amount"
+                  type="number"
+                  min="1"
+                  step="1"
+                  required
+                  inputmode="numeric"
+              /></label>
+              <label>Kategória<select name="cat" id="catSel"></select></label>
+              <label>
+                Rögzítő felhasználó
+                <input
+                  id="createdBy"
+                  type="text"
+                  readonly
+                  value="Betöltés..."
+                />
+              </label>
+              <label>Dátum<input name="date" type="date" required /></label>
+              <label
+                >Megjegyzés<input
+                  name="note"
+                  type="text"
+                  maxlength="60"
+                  placeholder="pl. heti nagybevásárlás"
+              /></label>
+              <button class="primary" type="submit">Tétel mentése</button>
+            </form>
+          </section>
+          <section class="card">
+            <h2>Havi keretek</h2>
+            <div id="cats"></div>
+          </section>
+        </div>
+
+        <section class="card">
+          <h2>Tételek</h2>
+          <div class="tools">
+            <select id="filter" aria-label="Szűrés">
+              <option value="">Minden kategória</option>
+            </select>
+          </div>
+          <ul id="list"></ul>
+        </section>
+      </div>
+    </div>
+
+    <script src="/dashboard.js" defer></script>
+  </body>
+</html>

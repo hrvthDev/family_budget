@@ -1,0 +1,204 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&display=swap");
+
+:root {
+    --bg: #eef1f6;
+    --surface: #ffffff;
+    --ink: #17233a;
+    --muted: #5d6b82;
+    --line: #d9dfea;
+    --accent: #f2a900;
+    --error: #c4472f;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Bricolage Grotesque", sans-serif;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+.page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 35px 20px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.topbar h1 {
+    margin: 0 0 6px;
+    font-size: 32px;
+}
+
+.topbar p {
+    color: var(--muted);
+    margin: 0;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.left-column {
+    display: grid;
+    gap: 20px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 26px;
+}
+
+.card h2 {
+    font-size: 20px;
+    margin: 0 0 20px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--line);
+    background: #f8fafd;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+button {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.primary {
+    background: var(--accent);
+    color: var(--ink);
+}
+
+.secondary {
+    background: white;
+    border: 1px solid var(--line);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#dashboardBtn,
+#createFamilyForm button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+#selectedFamily {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+#membersList {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+.member {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+    padding: 16px 0;
+}
+
+.member div {
+    min-width: 0;
+}
+
+.member strong,
+.member small {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.member small {
+    color: var(--muted);
+}
+
+.danger {
+    color: var(--error);
+    background: #fff0ed;
+    flex-shrink: 0;
+}
+
+.message {
+    padding: 14px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+.message.error {
+    background: #fff0ed;
+    color: var(--error);
+}
+
+.message.success {
+    background: #e8f7ed;
+    color: #237a57;
+}
+
+@media (max-width: 850px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .page {
+        padding: 20px 14px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .topbar h1 {
+        font-size: 26px;
+    }
+}

@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bejelentkezés | Family Budget</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="auth.js" defer></script>
+</head>
+<body>
+
+    <div class="container">
+
+        <section class="welcome">
+            <div class="logo">◆ Family Budget</div>
+
+            <div class="welcome-content">
+                <span class="badge">CSALÁDI KÖLTSÉGVETÉS</span>
+
+                <h1>
+                    Kezeld a családod
+                    <span>pénzügyeit egyszerűen.</span>
+                </h1>
+
+                <p>
+                    Kövesd a bevételeket, kiadásokat,
+                    és tervezzétek meg együtt a
+                    családi költségvetést.
+                </p>
+
+                <div class="features">
+                    <div>✓ Átlátható bevételek és kiadások</div>
+                    <div>✓ Egyszerű családi költségvetés</div>
+                    <div>✓ Közös pénzügyi tervezés</div>
+                </div>
+            </div>
+
+            <div class="welcome-footer">
+                © 2026 Family Budget
+            </div>
+        </section>
+
+        <main class="auth-section">
+            <div class="auth-card">
+
+                <div class="auth-header">
+                    <h2 id="formTitle">Üdv újra!</h2>
+                    <p id="formDescription">
+                        Jelentkezz be a fiókodba.
+                    </p>
+                </div>
+
+                <div class="tabs">
+                    <button
+                        type="button"
+                        id="loginTab"
+                        class="tab active"
+                    >
+                        Bejelentkezés
+                    </button>
+
+                    <button
+                        type="button"
+                        id="registerTab"
+                        class="tab"
+                    >
+                        Regisztráció
+                    </button>
+                </div>
+
+                <div
+                    id="message"
+                    class="message"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                ></div>
+
+                <!-- BEJELENTKEZÉS -->
+                <form id="loginForm">
+
+                    <div class="form-group">
+                        <label for="loginEmail">
+                            E-mail-cím
+                        </label>
+
+                        <input
+                            type="email"
+                            id="loginEmail"
+                            placeholder="pelda@email.hu"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">
+                            Jelszó
+                        </label>
+
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            placeholder="Add meg a jelszavad"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Bejelentkezés
+                    </button>
+
+                    <p class="switch-text">
+                        Még nincs fiókod?
+                        <a href="#register" id="toRegister">
+                            Regisztrálj!
+                        </a>
+                    </p>
+
+                </form>
+
+                <!-- REGISZTRÁCIÓ -->
+                <form id="registerForm" hidden>
+
+                    <div class="form-group">
+                        <label for="registerUsername">
+                            Felhasználónév
+                        </label>
+
+                        <input
+                            type="text"
+                            id="registerUsername"
+                            placeholder="Felhasználóneved"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerEmail">
+                            E-mail-cím
+                        </label>
+
+                        <input
+                            type="email"
+                            id="registerEmail"
+                            placeholder="pelda@email.hu"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerPassword">
+                            Jelszó
+                        </label>
+
+                        <input
+                            type="password"
+                            id="registerPassword"
+                            placeholder="Legalább 8 karakter"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">
+                            Jelszó megerősítése
+                        </label>
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Jelszó újra"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Fiók létrehozása
+                    </button>
+
+                    <p class="switch-text">
+                        Már van fiókod?
+                        <a href="#login" id="toLogin">
+                            Jelentkezz be!
+                        </a>
+                    </p>
+
+                </form>
+
+            </div>
+        </main>
+
+    </div>
+
+</body>
+</html>

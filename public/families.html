@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Családjaim | Family Budget</title>
+
+    <link rel="stylesheet" href="/families.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div>
+          <h1>Családjaim</h1>
+          <p>Hozz létre vagy válassz egy családot.</p>
+        </div>
+
+        <div class="header-actions">
+          <span id="profileName"></span>
+          <button type="button" id="logoutBtn" class="button">
+            Kijelentkezés
+          </button>
+        </div>
+      </header>
+
+      <div
+        id="notice"
+        class="notice"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></div>
+
+      <main class="layout">
+        <div class="left-column">
+          <section class="card">
+            <h2>Család kiválasztása</h2>
+
+            <label for="familySelect"> Családjaim </label>
+
+            <select id="familySelect" disabled>
+              <option value="">Családok betöltése...</option>
+            </select>
+
+            <div id="currentFamily" class="selected-family" hidden>
+              <div>
+                <strong id="selectedFamilyName"></strong>
+                <small id="selectedFamilyRole"></small>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="dashboardBtn"
+              class="button button-primary"
+              disabled
+            >
+              Dashboard megnyitása
+            </button>
+          </section>
+
+          <section class="card">
+            <h2>Új család létrehozása</h2>
+
+            <form id="createFamilyForm">
+              <label for="familyName"> Család neve </label>
+
+              <input
+                id="familyName"
+                type="text"
+                maxlength="100"
+                placeholder="pl. Kovács család"
+                required
+              />
+
+              <button class="button button-primary" type="submit">
+                Család létrehozása
+              </button>
+            </form>
+          </section>
+        </div>
+
+        <section class="card">
+          <h2>Családtagok</h2>
+
+          <p id="membersDescription">Válassz egy családot.</p>
+
+          <span id="memberCount">0 fő</span>
+
+          <form id="addMemberForm" hidden>
+            <label for="memberEmail"> Új tag e-mail-címe </label>
+
+            <input
+              id="memberEmail"
+              type="email"
+              placeholder="csaladtag@email.hu"
+              required
+            />
+
+            <button type="submit" class="button button-primary">
+              Hozzáadás
+            </button>
+          </form>
+
+          <ul id="membersList"></ul>
+        </section>
+      </main>
+    </div>
+
+    <script src="/families.js" defer></script>
+  </body>
+</html>

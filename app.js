@@ -3,6 +3,9 @@ const app = express();
 const dotenv = require("dotenv");
 const authRoutes = require("../backend/routes/authRoutes.js");
 const familyRoutes = require("../backend/routes/familyRoutes.js");
+const transactionRoutes = require("../backend/routes/transactionRoutes.js");
+const budgetRoutes = require("../backend/routes/budgetRoutes.js")
+
 const path = require("path");
 
 
@@ -16,8 +19,11 @@ app.use(express.json());
 
 app.use(express.static(path.join(__dirname, "public")));
 
+
 app.use("/api/auth", authRoutes);
 app.use("/api/families", familyRoutes);
+app.use("/api/families", transactionRoutes);
+app.use("/api/families", budgetRoutes);
 
 
 
